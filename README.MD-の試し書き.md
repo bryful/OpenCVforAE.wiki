@@ -1,4 +1,4 @@
- ## OpenCVforAE
+ # OpenCVforAE
 adobe after effectsのエフェクトプラグインでオープンソースの画像
 ライブラリ[OpenCV](https://github.com/opencv/opencv)を使う為のスケルトンプロジェクトとライブラリです。  
 なるべく楽にエフェクトプラグインが作れるように工夫してあります。  
@@ -44,7 +44,16 @@ adobe after effectsのエフェクトプラグインでオープンソースの�
         CPP_ProjectRename.exe     // C++のソース内の文字を置換するアプリ
                                   // OpenCVSkeltoをリネームするときに使う
 ```
+utilsに入っているアプリは、バージョン及びout_flagsの定数はsdkではマクロで実装していますが、
+PiPLリソースのコンパイルの都合で記述がマクロで処理できなく結局自前で計算する必要があるので作ったものです。  
+計算するならマクロ展開やめて一か所書き換えればいいようにしています。
 
+ ## Sample plugin
+| 名前 | 内容 |  |
+|:-----------|:------------|:------------|
+| OpenCVSkelton  | プラグインのスケルトン | UIパーツの設定や基本的な事 |
+| filter| フィルターサンプル | cv::dilate/cv::GaussianBlurを使ったサンプル |
+  
 ## Usage
 OpenCVv3.4.6をインストールしてください。  
 "C:\opencv"へインストールすれば、プロジェクトの書き換えの必要はありません。  
@@ -77,9 +86,9 @@ oepncv自体のインストールは特に問題ないと思います。大変�
 重要なのはプロジェクトのプロパティでincludeするヘッダーやライブラリの設定です。  
 プロジェクトのプロパティで注意するところは以下の点  
  * 構成プロパティ/VC++プロパティ/VC++ディレクトリ/インクルードディレクトリ  
-$(VC_IncludePath);$(WindowsSDK_IncludePath);**C:¥opencv¥build¥include**
+$(VC_IncludePath);$(WindowsSDK_IncludePath);**C:\opencv\build\include**
  * 構成プロパティ/VC++プロパティ/VC++ディレクトリ/ライブラリディレクトリ  
-$(LibraryPath);**C:¥opencv¥build¥x64¥vc15¥lib**
+$(LibraryPath);**C:\opencv\build\x64\vc15\lib**
  * C/C++/全般/追加のインクルードディレクトリ 
 ..\..\..\Headers;..\..\..\Headers\SP;..\..\..\Resources;..\..\..\Util;..\..\Lib;**C:\opencv\build\include**
  * C/C++/コード生成/構造体メンバーのアライメント  
@@ -91,6 +100,8 @@ $(LibraryPath);**C:¥opencv¥build¥x64¥vc15¥lib**
 %(AdditionalDependencies);**opencv_world346.lib** //リリース時
 
 結構はまります。絶対あってるのに**opencv_world346.lib**や**opencv_world346.lib**がないとエラーが出たら、visual studioを再起動させるか、いったん設定から外して再度登録すると何故かうまくいく時があります。
+  
+新しいプラグインを作るときは、OpenCVSkeltonをvisual studioのテンプレートに登録するか、utilsフォルダにある**CPP_ProjectRename.exe**を使ってリネームします。  
 
 # License
 This software is released under the MIT License, see LICENSE.txt. 
@@ -98,7 +109,7 @@ This software is released under the MIT License, see LICENSE.txt.
 
 ## Authors
 
-bry-ful(Hiroshi Furuhashi) http://bryful.yuzu.bz/  
+bry-ful(Hiroshi Furuhashi) [http://bryful.yuzu.bz](http://bryful.yuzu.bz)  
 twitter:[bryful](https://twitter.com/bryful)  
 bryful@gmail.com  
 
